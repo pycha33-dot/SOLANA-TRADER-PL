@@ -1,0 +1,331 @@
+[
+  {
+    "version": 1,
+    "id": "smart-money",
+    "name": "Smart Money – kopiowanie portfeli",
+    "enabled": false,
+    "mode": "paper",
+    "rules": [
+      {
+        "field": "liquidity_usd",
+        "op": ">=",
+        "value": 3000
+      },
+      {
+        "field": "risk_score",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "wallet_roi_30d_pct",
+        "op": ">=",
+        "value": 15
+      },
+      {
+        "field": "wallet_win_rate_pct",
+        "op": ">=",
+        "value": 55
+      },
+      {
+        "field": "wallet_closed_trades",
+        "op": ">=",
+        "value": 30
+      },
+      {
+        "field": "wallet_max_drawdown_pct",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "signal_age_sec",
+        "op": "<=",
+        "value": 15
+      },
+      {
+        "field": "entry_price_drift_pct",
+        "op": "<=",
+        "value": 3
+      },
+      {
+        "field": "smart_wallets",
+        "op": ">=",
+        "value": 2
+      }
+    ],
+    "execution": {
+      "amount_sol": 0.05,
+      "max_slippage_pct": 1,
+      "max_price_impact_pct": 2,
+      "max_positions": 2,
+      "max_daily_loss_sol": 0.1
+    },
+    "exit": {
+      "stop_loss_pct": 12,
+      "trailing_activation_pct": 25,
+      "trailing_distance_pct": 12,
+      "max_hold_min": 180,
+      "take_profit": [
+        {
+          "gain_pct": 25,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 50,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 100,
+          "sell_pct": 40
+        }
+      ]
+    }
+  },
+  {
+    "version": 1,
+    "id": "momentum",
+    "name": "Wczesne momentum po korekcie",
+    "enabled": false,
+    "mode": "paper",
+    "rules": [
+      {
+        "field": "liquidity_usd",
+        "op": ">=",
+        "value": 3000
+      },
+      {
+        "field": "risk_score",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "age_hours",
+        "op": ">=",
+        "value": 3
+      },
+      {
+        "field": "market_cap_usd",
+        "op": ">=",
+        "value": 200000
+      },
+      {
+        "field": "pullback_pct",
+        "op": ">=",
+        "value": 15
+      },
+      {
+        "field": "volume_ratio_5m",
+        "op": ">=",
+        "value": 1.5
+      },
+      {
+        "field": "change_5m_pct",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "buy_sell_ratio",
+        "op": ">=",
+        "value": 1.2
+      },
+      {
+        "field": "age_hours",
+        "op": "<=",
+        "value": 72
+      },
+      {
+        "field": "market_cap_usd",
+        "op": "<=",
+        "value": 1000000
+      },
+      {
+        "field": "pullback_pct",
+        "op": "<=",
+        "value": 35
+      }
+    ],
+    "execution": {
+      "amount_sol": 0.05,
+      "max_slippage_pct": 1,
+      "max_price_impact_pct": 2,
+      "max_positions": 2,
+      "max_daily_loss_sol": 0.1
+    },
+    "exit": {
+      "stop_loss_pct": 12,
+      "trailing_activation_pct": 25,
+      "trailing_distance_pct": 12,
+      "max_hold_min": 180,
+      "take_profit": [
+        {
+          "gain_pct": 25,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 50,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 100,
+          "sell_pct": 40
+        }
+      ]
+    }
+  },
+  {
+    "version": 1,
+    "id": "narracje",
+    "name": "Narracje i trendy",
+    "enabled": false,
+    "mode": "paper",
+    "rules": [
+      {
+        "field": "liquidity_usd",
+        "op": ">=",
+        "value": 3000
+      },
+      {
+        "field": "risk_score",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "age_hours",
+        "op": ">=",
+        "value": 6
+      },
+      {
+        "field": "organic_trend_score",
+        "op": ">=",
+        "value": 70
+      },
+      {
+        "field": "trend_age_min",
+        "op": "<=",
+        "value": 120
+      },
+      {
+        "field": "volume_ratio_5m",
+        "op": ">=",
+        "value": 1.5
+      },
+      {
+        "field": "unique_buyers_15m",
+        "op": ">=",
+        "value": 50
+      },
+      {
+        "field": "smart_wallets",
+        "op": ">=",
+        "value": 2
+      }
+    ],
+    "execution": {
+      "amount_sol": 0.05,
+      "max_slippage_pct": 1,
+      "max_price_impact_pct": 2,
+      "max_positions": 2,
+      "max_daily_loss_sol": 0.1
+    },
+    "exit": {
+      "stop_loss_pct": 12,
+      "trailing_activation_pct": 25,
+      "trailing_distance_pct": 12,
+      "max_hold_min": 180,
+      "take_profit": [
+        {
+          "gain_pct": 25,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 50,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 100,
+          "sell_pct": 40
+        }
+      ]
+    }
+  },
+  {
+    "version": 1,
+    "id": "migracja",
+    "name": "Wybicie po migracji",
+    "enabled": false,
+    "mode": "paper",
+    "rules": [
+      {
+        "field": "liquidity_usd",
+        "op": ">=",
+        "value": 3000
+      },
+      {
+        "field": "risk_score",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "migration_age_min",
+        "op": ">=",
+        "value": 15
+      },
+      {
+        "field": "support_hold_min",
+        "op": ">=",
+        "value": 10
+      },
+      {
+        "field": "breakout_pct",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "volume_ratio_5m",
+        "op": ">=",
+        "value": 1.5
+      },
+      {
+        "field": "liquidity_drop_pct",
+        "op": "<=",
+        "value": 10
+      },
+      {
+        "field": "buy_sell_ratio",
+        "op": ">=",
+        "value": 1.2
+      },
+      {
+        "field": "migration_age_min",
+        "op": "<=",
+        "value": 120
+      }
+    ],
+    "execution": {
+      "amount_sol": 0.05,
+      "max_slippage_pct": 1,
+      "max_price_impact_pct": 2,
+      "max_positions": 2,
+      "max_daily_loss_sol": 0.1
+    },
+    "exit": {
+      "stop_loss_pct": 12,
+      "trailing_activation_pct": 25,
+      "trailing_distance_pct": 12,
+      "max_hold_min": 180,
+      "take_profit": [
+        {
+          "gain_pct": 25,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 50,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 100,
+          "sell_pct": 40
+        }
+      ]
+    }
+  }
+]

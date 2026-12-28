@@ -1,0 +1,622 @@
+[
+  {
+    "version": 1,
+    "id": "early-gems",
+    "name": "Early Gems – wczesne okazje",
+    "enabled": false,
+    "mode": "paper",
+    "rules": [
+      {
+        "field": "liquidity_usd",
+        "op": ">=",
+        "value": 15000
+      },
+      {
+        "field": "risk_score",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "age_hours",
+        "op": ">=",
+        "value": 1
+      },
+      {
+        "field": "age_hours",
+        "op": "<=",
+        "value": 24
+      },
+      {
+        "field": "market_cap_usd",
+        "op": ">=",
+        "value": 50000
+      },
+      {
+        "field": "market_cap_usd",
+        "op": "<=",
+        "value": 500000
+      },
+      {
+        "field": "txns_1h",
+        "op": ">=",
+        "value": 100
+      },
+      {
+        "field": "pullback_pct",
+        "op": ">=",
+        "value": 30
+      },
+      {
+        "field": "pullback_pct",
+        "op": "<=",
+        "value": 50
+      },
+      {
+        "field": "volume_ratio_5m",
+        "op": ">=",
+        "value": 1.5
+      },
+      {
+        "field": "change_5m_pct",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "buy_sell_ratio",
+        "op": ">=",
+        "value": 1.2
+      }
+    ],
+    "execution": {
+      "amount_sol": 0.05,
+      "max_slippage_pct": 1,
+      "max_price_impact_pct": 2,
+      "max_positions": 1,
+      "max_daily_loss_sol": 0.1
+    },
+    "exit": {
+      "stop_loss_pct": 12,
+      "trailing_activation_pct": 100,
+      "trailing_distance_pct": 20,
+      "max_hold_min": 180,
+      "take_profit": [
+        {
+          "gain_pct": 100,
+          "sell_pct": 50
+        },
+        {
+          "gain_pct": 200,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 300,
+          "sell_pct": 20
+        }
+      ]
+    }
+  },
+  {
+    "version": 1,
+    "id": "dip-reversal",
+    "name": "Dip Trading – drugie odbicie",
+    "enabled": false,
+    "mode": "paper",
+    "rules": [
+      {
+        "field": "liquidity_usd",
+        "op": ">=",
+        "value": 100000
+      },
+      {
+        "field": "risk_score",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "age_hours",
+        "op": ">=",
+        "value": 24
+      },
+      {
+        "field": "age_hours",
+        "op": "<=",
+        "value": 168
+      },
+      {
+        "field": "market_cap_usd",
+        "op": ">=",
+        "value": 500000
+      },
+      {
+        "field": "market_cap_usd",
+        "op": "<=",
+        "value": 5000000
+      },
+      {
+        "field": "volume_24h_usd",
+        "op": ">=",
+        "value": 500000
+      },
+      {
+        "field": "pullback_24h_pct",
+        "op": ">=",
+        "value": 60
+      },
+      {
+        "field": "pullback_24h_pct",
+        "op": "<=",
+        "value": 80
+      },
+      {
+        "field": "support_1h_min",
+        "op": ">=",
+        "value": 60
+      },
+      {
+        "field": "breakout_1h_pct",
+        "op": ">=",
+        "value": 2
+      }
+    ],
+    "execution": {
+      "amount_sol": 0.05,
+      "max_slippage_pct": 1,
+      "max_price_impact_pct": 2,
+      "max_positions": 1,
+      "max_daily_loss_sol": 0.1
+    },
+    "exit": {
+      "stop_loss_pct": 15,
+      "trailing_activation_pct": 100,
+      "trailing_distance_pct": 20,
+      "max_hold_min": 2880,
+      "take_profit": [
+        {
+          "gain_pct": 100,
+          "sell_pct": 50
+        },
+        {
+          "gain_pct": 200,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 300,
+          "sell_pct": 20
+        }
+      ]
+    }
+  },
+  {
+    "version": 1,
+    "id": "boost-breakout",
+    "name": "Momentum – Boosted Breakout",
+    "enabled": false,
+    "mode": "paper",
+    "rules": [
+      {
+        "field": "liquidity_usd",
+        "op": ">=",
+        "value": 30000
+      },
+      {
+        "field": "risk_score",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "age_hours",
+        "op": ">=",
+        "value": 6
+      },
+      {
+        "field": "age_hours",
+        "op": "<=",
+        "value": 72
+      },
+      {
+        "field": "market_cap_usd",
+        "op": ">=",
+        "value": 200000
+      },
+      {
+        "field": "market_cap_usd",
+        "op": "<=",
+        "value": 2000000
+      },
+      {
+        "field": "boost_active",
+        "op": ">=",
+        "value": 1
+      },
+      {
+        "field": "consolidation_5m_pct",
+        "op": "<=",
+        "value": 5
+      },
+      {
+        "field": "candle_breakout_1m_pct",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "volume_ratio_5m",
+        "op": ">=",
+        "value": 1.5
+      }
+    ],
+    "execution": {
+      "amount_sol": 0.05,
+      "max_slippage_pct": 1,
+      "max_price_impact_pct": 2,
+      "max_positions": 1,
+      "max_daily_loss_sol": 0.1
+    },
+    "exit": {
+      "stop_loss_pct": 12,
+      "trailing_activation_pct": 100,
+      "trailing_distance_pct": 20,
+      "max_hold_min": 180,
+      "take_profit": [
+        {
+          "gain_pct": 100,
+          "sell_pct": 50
+        },
+        {
+          "gain_pct": 200,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 300,
+          "sell_pct": 20
+        }
+      ]
+    }
+  },
+  {
+    "version": 1,
+    "id": "fresh-scalp",
+    "name": "Świeże wybicia – scalping",
+    "enabled": false,
+    "mode": "paper",
+    "rules": [
+      {
+        "field": "liquidity_usd",
+        "op": ">=",
+        "value": 25000
+      },
+      {
+        "field": "risk_score",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "age_hours",
+        "op": ">=",
+        "value": 0.25
+      },
+      {
+        "field": "age_hours",
+        "op": "<=",
+        "value": 6
+      },
+      {
+        "field": "volume_1h_usd",
+        "op": ">=",
+        "value": 50000
+      },
+      {
+        "field": "txns_1h",
+        "op": ">=",
+        "value": 300
+      },
+      {
+        "field": "candle_breakout_1m_pct",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "volume_ratio_5m",
+        "op": ">=",
+        "value": 1.5
+      }
+    ],
+    "execution": {
+      "amount_sol": 0.05,
+      "max_slippage_pct": 1,
+      "max_price_impact_pct": 2,
+      "max_positions": 1,
+      "max_daily_loss_sol": 0.1
+    },
+    "exit": {
+      "stop_loss_pct": 12,
+      "trailing_activation_pct": 100,
+      "trailing_distance_pct": 20,
+      "max_hold_min": 180,
+      "take_profit": [
+        {
+          "gain_pct": 100,
+          "sell_pct": 50
+        },
+        {
+          "gain_pct": 200,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 300,
+          "sell_pct": 20
+        }
+      ]
+    }
+  },
+  {
+    "version": 1,
+    "id": "established-swing",
+    "name": "Ustabilizowane Gems – swing",
+    "enabled": false,
+    "mode": "paper",
+    "rules": [
+      {
+        "field": "liquidity_usd",
+        "op": ">=",
+        "value": 50000
+      },
+      {
+        "field": "risk_score",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "age_hours",
+        "op": ">=",
+        "value": 24
+      },
+      {
+        "field": "age_hours",
+        "op": "<=",
+        "value": 168
+      },
+      {
+        "field": "volume_24h_usd",
+        "op": ">=",
+        "value": 250000
+      },
+      {
+        "field": "txns_24h",
+        "op": ">=",
+        "value": 1000
+      }
+    ],
+    "execution": {
+      "amount_sol": 0.05,
+      "max_slippage_pct": 1,
+      "max_price_impact_pct": 2,
+      "max_positions": 1,
+      "max_daily_loss_sol": 0.1
+    },
+    "exit": {
+      "stop_loss_pct": 15,
+      "trailing_activation_pct": 100,
+      "trailing_distance_pct": 20,
+      "max_hold_min": 4320,
+      "take_profit": [
+        {
+          "gain_pct": 100,
+          "sell_pct": 50
+        },
+        {
+          "gain_pct": 200,
+          "sell_pct": 30
+        },
+        {
+          "gain_pct": 300,
+          "sell_pct": 20
+        }
+      ]
+    }
+  },
+  {
+    "version": 1,
+    "id": "first-pullback",
+    "name": "First Pullback – po migracji Pump.fun",
+    "enabled": false,
+    "mode": "paper",
+    "rules": [
+      {
+        "field": "liquidity_usd",
+        "op": ">=",
+        "value": 15000
+      },
+      {
+        "field": "risk_score",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "age_hours",
+        "op": ">=",
+        "value": 0.25
+      },
+      {
+        "field": "age_hours",
+        "op": "<=",
+        "value": 4
+      },
+      {
+        "field": "market_cap_usd",
+        "op": ">=",
+        "value": 60000
+      },
+      {
+        "field": "market_cap_usd",
+        "op": "<=",
+        "value": 400000
+      },
+      {
+        "field": "migration_age_min",
+        "op": ">=",
+        "value": 15
+      },
+      {
+        "field": "migration_age_min",
+        "op": "<=",
+        "value": 240
+      },
+      {
+        "field": "dex_scalp_allowed",
+        "op": "==",
+        "value": 1
+      },
+      {
+        "field": "txns_1h",
+        "op": ">=",
+        "value": 300
+      },
+      {
+        "field": "volume_5m_usd",
+        "op": ">=",
+        "value": 10000
+      },
+      {
+        "field": "pullback_pct",
+        "op": ">=",
+        "value": 40
+      },
+      {
+        "field": "pullback_pct",
+        "op": "<=",
+        "value": 60
+      },
+      {
+        "field": "higher_low_breakout",
+        "op": "==",
+        "value": 1
+      },
+      {
+        "field": "buy_volume_ratio_5m",
+        "op": ">",
+        "value": 1
+      }
+    ],
+    "execution": {
+      "amount_sol": 0.05,
+      "max_slippage_pct": 1,
+      "max_price_impact_pct": 2,
+      "max_positions": 1,
+      "max_daily_loss_sol": 0.1
+    },
+    "exit": {
+      "stop_loss_pct": 25,
+      "trailing_activation_pct": 150,
+      "trailing_distance_pct": 20,
+      "max_hold_min": 240,
+      "take_profit": [
+        {
+          "gain_pct": 50,
+          "sell_pct": 50
+        },
+        {
+          "gain_pct": 150,
+          "sell_pct": 30
+        }
+      ],
+      "break_even_after_tp": 2
+    }
+  },
+  {
+    "version": 1,
+    "id": "second-wave",
+    "name": "Second Wave – CTO Reversal",
+    "enabled": false,
+    "mode": "paper",
+    "rules": [
+      {
+        "field": "liquidity_usd",
+        "op": ">=",
+        "value": 100000
+      },
+      {
+        "field": "risk_score",
+        "op": "<=",
+        "value": 25
+      },
+      {
+        "field": "age_hours",
+        "op": ">=",
+        "value": 48
+      },
+      {
+        "field": "age_hours",
+        "op": "<=",
+        "value": 720
+      },
+      {
+        "field": "market_cap_usd",
+        "op": ">=",
+        "value": 500000
+      },
+      {
+        "field": "market_cap_usd",
+        "op": "<=",
+        "value": 10000000
+      },
+      {
+        "field": "dex_swing_allowed",
+        "op": "==",
+        "value": 1
+      },
+      {
+        "field": "volume_24h_usd",
+        "op": ">=",
+        "value": 300000
+      },
+      {
+        "field": "pullback_72h_pct",
+        "op": ">=",
+        "value": 70
+      },
+      {
+        "field": "pullback_72h_pct",
+        "op": "<=",
+        "value": 85
+      },
+      {
+        "field": "support_1h_min",
+        "op": ">=",
+        "value": 720
+      },
+      {
+        "field": "breakout_1h_pct",
+        "op": ">=",
+        "value": 2
+      },
+      {
+        "field": "volume_ratio_1h",
+        "op": ">=",
+        "value": 2
+      }
+    ],
+    "execution": {
+      "amount_sol": 0.05,
+      "max_slippage_pct": 1,
+      "max_price_impact_pct": 2,
+      "max_positions": 1,
+      "max_daily_loss_sol": 0.1
+    },
+    "exit": {
+      "stop_loss_pct": 15,
+      "trailing_activation_pct": 250,
+      "trailing_distance_pct": 20,
+      "max_hold_min": 4320,
+      "take_profit": [
+        {
+          "gain_pct": 100,
+          "sell_pct": 50
+        },
+        {
+          "gain_pct": 250,
+          "sell_pct": 35
+        }
+      ]
+    }
+  }
+]
