@@ -64,8 +64,9 @@ def probe(capture,state,keys,fetch,stopped,available,on_attempt,schedule,layouts
                 if layout.get('owner')!=CPMM:continue
             for k,x in state['strategies'].items():
                 if capacity(state,k,x,now) is not None or m in x['state'].get('seen',[]):continue
-                if any(r['field'] in WALLET_RULES for r in active_rules(x)):continue
+                wallet_only=any(r['field'] in WALLET_RULES for r in active_rules(x))
                 bad,neg=counts(q,{'strategies':{k:x}},now)
+                if wallet_only:bad+=1000  # lowest-priority diagnostic hint, never a PASS
                 n=int(Decimal(str(x['buy']))*1000000)
                 if 0<n<=50_000_000:candidates.append((bad,not bool(layout),schedule.buy_attempts.get(m,-1) if schedule else -1,neg,p,m,n,x))
         except (ValueError,TypeError,KeyError,AttributeError,ArithmeticError):continue

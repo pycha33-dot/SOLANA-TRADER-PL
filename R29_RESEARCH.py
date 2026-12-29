@@ -36,7 +36,7 @@ def rpc(p,keys,fetch,stopped,method,params):
     from R55_ACQUISITION import rpc_result
     return rpc_result(r)
 
-def census_result(r,now,birth=None,home=None):
+def census_result(r,now,birth=None,home=None,observe_bounded=False):
     if r['kind']!='census' or not fresh(r['received'],now):raise ValueError('age')
     m=address(r['mint']);address(r['pair'])
     reads=r['reads']
@@ -54,9 +54,9 @@ def census_result(r,now,birth=None,home=None):
     if clock_slot!=slot or not 0<start<=stamp or not fresh(stamp,now):raise ValueError('clock')
     if r.get('format')=='slice113':
         from R30_CENSUS import compact
-        c,owners=compact(m,mint,slot,dict(zip(gpa_names,(left,right))))
+        c,owners=compact(m,mint,slot,dict(zip(gpa_names,(left,right))),observe_bounded=observe_bounded)
         result=dict(c,received=min(r['received'],stamp))
-        if birth and birth['mint']==m and birth['slot']<=slot and birth['created']<=stamp and birth['decimals']==account(mint,TOKEN)[44]:
+        if c.get('exact_slot',True) and birth and birth['mint']==m and birth['slot']<=slot and birth['created']<=stamp and birth['decimals']==account(mint,TOKEN)[44]:
             role_owners={name:address(owner) for name,owner in birth['roles'].items() if owner is not None}
             result['creation_roles']={name:dict(owner=owner,raw=owners[owner]) for name,owner in role_owners.items()}
             # Distinct known addresses only, no claim of beneficial ownership.
@@ -64,7 +64,7 @@ def census_result(r,now,birth=None,home=None):
             if home is not None:
                 from R57_EVIDENCE import attribution
                 result['attribution57']=attribution(home,m,owners,birth,slot,stamp,c['supply'],now)
-        if pool:
+        if pool and c.get('exact_slot',True):
             try:
                 from R14_CREATOR import accounts
                 from R19_RESERVE_RPC import CPMM
@@ -156,10 +156,10 @@ def lp_ids():
         if not on_curve(d):return RAYDIUM_CPMM_LOCK_PROGRAM,encode(d)
     raise ValueError('PDA')
 
-def lp_result(r,now):
+def lp_result(r,now,observe_bounded=False):
     if r.get('format')=='custody30':
         from R30_LP import verify
-        return verify(r,now)
+        return verify(r,now,observe_bounded=observe_bounded)
     if r['kind']!='lp' or not fresh(r['received'],now) or set(r['reads'])!=set(PROVIDERS[:2]):raise ValueError('LP age/providers')
     from R19_RESERVE import b58
     a,b=(r['reads'][p] for p in PROVIDERS[:2])
@@ -205,7 +205,7 @@ class Research:
         now=time.time() if now is None else now
         from R30_HISTORY import queue
         visible_ids={(r['pairAddress'],r['baseToken']['address']) for r in (visible or batch)}
-        pending=queue(self.home,now,visible=visible_ids)
+        pending=queue(self.home,now,visible=visible_ids) or queue(self.home,now)
         kind=None;chosen=None
         # When strict age is requested, continue a previously opened mint
         # page before starting another. Exhausted windows do not spend RPC.
@@ -254,7 +254,7 @@ class Research:
             record=pending
             if not record:return {}
             pair,mint=record['pair'],record['mint']
-            if (pair,mint) not in [(r['pairAddress'],r['baseToken']['address']) for r in (visible or batch)]:return {}
+            # Historical evidence is bound to the queued mint/pair, not the current discovery page.
         self.lane_attempts60[(kind,pair,mint)]=now
         target=record.get('target',mint) if kind=='transaction' else (mint if (mint_priority or history_row is not None or not int(now//120)%2) else pair)
         stage='RPC_READ'
@@ -334,7 +334,7 @@ class Research:
             if kind in ('signatures','transaction'):r['target']=target
             if kind=='signatures':r['before']=options.get('before');r['history57']=True
             stage='VERIFY'
-            result=census_result(r,time.time()) if kind=='census' else lp_result(r,time.time()) if kind=='lp' else history_result(r,time.time(),self.home)
+            result=census_result(r,time.time(),observe_bounded=True) if kind=='census' else lp_result(r,time.time(),observe_bounded=True) if kind=='lp' else history_result(r,time.time(),self.home)
             stage='PERSIST'
             digest=persist(self.home,r)
             if kind in ('census','lp'):
@@ -351,11 +351,11 @@ class Research:
             if kind=='signatures':
                 # Keep oldest mint transactions first for creation discovery.
                 common=list(reversed(result['common'])) if target==mint else result['common']
-                queue(self.home,now,replace=[dict(pair=pair,mint=mint,target=target,signature=s,slot=slot,block_time=stamp,parent=digest,queued=now,history57=True) for s,slot,stamp in common])
+                if common:queue(self.home,now,replace=[dict(pair=pair,mint=mint,target=target,signature=s,slot=slot,block_time=stamp,parent=digest,queued=now,history57=True) for s,slot,stamp in common])
                 if target==mint and progress is not None and all(x['err'] is not None or x['blockTime'] is not None for x in reads[chosen[0]]):
                     # Inconsistent provider pages are not end-of-history.
                     cursor(self.home,mint,now,update=progress)
-            self.note54(kind,'PARTIAL_VERIFIED')
+            self.note54(kind,'BOUNDED_OBSERVATION_NOT_PASS' if result.get('exact_slot') is False else 'PARTIAL_VERIFIED')
             name='census29' if kind=='census' else 'lp29' if kind=='lp' else 'history29'
             ref=dict(source='R29 RPC',received=now,evidence_id=digest,kind=kind)
             if kind=='census':
@@ -397,11 +397,11 @@ def project(q,home,now):
                 q.setdefault('_r57_historical',{})[name]=dict(received=r['received'],age_seconds=round(now-r['received']),status='EXPIRED_NOT_PASS')
                 continue
             if name=='census29' and r['kind']=='census':
-                c=census_result(r,now,q.get('_r31_birth'),home)
+                c=census_result(r,now,q.get('_r31_birth'),home,observe_bounded=True)
                 if r['pair']!=q['pairAddress']:c.pop('roles',None)
                 q['_r29_'+name]=c
             elif r['pair']!=q['pairAddress']:raise ValueError('pool binding')
-            elif name=='lp29' and r['kind']=='lp':q['_r29_'+name]=lp_result(r,now)
+            elif name=='lp29' and r['kind']=='lp':q['_r29_'+name]=lp_result(r,now,observe_bounded=True)
             elif name=='history29' and r['kind'] in ('signatures','transaction'):
                 h=history_result(r,now,home);q['_r29_'+name]=h
                 if h.get('migration'):q['_r37_migration']=dict(h['migration'],received=r['received'])

@@ -94,6 +94,7 @@ def audit(q,filters,now=None):
         for role,v in c.get('onchain_roles',{}).items():obs.append('%s: %.5f–%.5f%% podaży • adres on-chain, nie pełna identyfikacja insiderów'%(role,100*v['lower_raw']/c['supply'],100*v['upper_raw']/c['supply']))
     if d.get('census29'):
         c29=d['census29'];obs.append('R30: pełne pokrycie podaży SPL, %d właścicieli, Top10 %.5f%%, slot %d; bez pełnej atrybucji'%(c29['holders'],100*c29['top10_raw']/c29['supply'],c29['slot']))
+        if not c29.get('exact_slot',True):obs.append('R62: zgodność inwentarza w różnych slotach '+str(c29.get('observed_slots'))+'; obserwacja, NIE PASS')
         for role,v in c29.get('roles',{}).items():obs.append('R30: '+role+' — %.5f%% podaży na wszystkich kontach tego adresu; nie identyfikacja osoby'%(100*v['lower_raw']/c29['supply']))
         for role,v in c29.get('creation_roles',{}).items():obs.append('R31: '+{'creation_funder':'finansujący utworzenie','initial_mint_authority':'pierwotny mint authority','initial_freeze_authority':'pierwotny freeze authority'}.get(role,role)+' — %.5f%% podaży na adresie z transakcji utworzenia; bez przypisania osoby'%(100*v['raw']/c29['supply']))
         if 'creation_roles_union_raw' in c29:obs.append('R31: łączny udział unikalnych adresów utworzenia mintu %.5f%%; nie pełny udział insiderów'%(100*c29['creation_roles_union_raw']/c29['supply']))
@@ -115,6 +116,7 @@ def audit(q,filters,now=None):
         if 'custody_pct_issued' in lp29:
             obs.append('R30: zgodny depozyt LP %s z %s wydanych jednostek; slot %s; warunki wypłaty niepotwierdzone'%(lp29['custody_raw'],lp29['issued_raw'],lp29['slot']))
         elif 'upgradeable' in lp29:obs.append('R30: program blokady Raydium: '+('aktualizowalny' if lp29['upgradeable'] else 'bez aktywnego uprawnienia aktualizacji')+'; nie jest to dowód blokady tej puli')
+        if not lp29.get('exact_slot',True):obs.append('R62: zgodność kont LP w różnych slotach '+str(lp29.get('observed_slots'))+'; NIE PASS')
     if d.get('history30_sample'):
         h=d['history30_sample'];obs.append('R30: próbka historyczna: %d transakcji, %d adresów, %d kierunków transferów; bez pełnej identyfikacji insiderów'%(h['sampled_transactions'],h['observed_owners'],h['observed_directed_edges']))
         if h['observed_alerts']:obs.append('R30: obserwowane operacje SPL: '+', '.join(h['observed_alerts']))

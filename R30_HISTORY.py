@@ -11,8 +11,16 @@ def queue(home,now,replace=None,pop=False,visible=None,ack=None,rotate=None):
         db.execute('BEGIN IMMEDIATE')
         row=db.execute('SELECT payload FROM r30_queue WHERE id=1').fetchone()
         jobs=json.loads(row[0]) if row else []
-        if replace is not None:jobs=replace[:20]
         jobs=[j for j in jobs if 0<=now-j['queued']<=(3600 if j.get('history57') is True else 600)]
+        if replace == []:jobs=[]
+        elif replace is not None:
+            # Keep still-valid unfinished transactions when discovery rotates.
+            # Same signature on another pair is a different evidence binding.
+            seen={(j.get('pair'),j.get('mint'),j.get('target',j.get('mint')),j['signature']) for j in jobs}
+            for j in replace:
+                ident=(j.get('pair'),j.get('mint'),j.get('target',j.get('mint')),j['signature'])
+                if ident not in seen and len(jobs)<20:
+                    jobs.append(j);seen.add(ident)
         if ack is not None:jobs=[j for j in jobs if j!=ack]
         if rotate is not None and rotate in jobs:
             jobs.remove(rotate);jobs.append(rotate)

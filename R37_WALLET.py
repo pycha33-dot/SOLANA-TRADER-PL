@@ -188,6 +188,17 @@ def select_job(db,now):
         # Finish deep archives with observed swaps before starting another
         # broad sample. The fourth-page fairness and retry rules still apply.
         lane=-1 if pages>=22 and recognized else 0 if closed else 1 if recognized else 2 if pages<2 else 3
+        # Prioritize realistic 30-day completion over endlessly deep but
+        # dense archives. Estimate only from existing ascending pages.
+        # Missing archive timestamps retain the original scheduling.
+        try:
+            last=db.execute('SELECT body FROM archive WHERE wallet=? AND start=? ORDER BY slot DESC,idx DESC LIMIT 1',(row[0],row[1])).fetchone()
+            t=json.loads(last[0])['blockTime'] if last else None
+            if type(t) is int and pages>=3 and row[1]<t<=row[2]:
+                projected=pages*(row[2]-row[1])/(t-row[1])
+                if projected>MAX_PAGES*2 and pages<MAX_PAGES-2:lane=max(lane,3)
+                elif projected<=MAX_PAGES and recognized:lane=-2
+        except (sqlite3.Error,ValueError,TypeError,KeyError,IndexError):pass
         return lane,-pages if lane<2 else pages,-closed,row[5],row[0]
     # Every fourth saved page returns to least recently served, including
     # low-yield wallets; never lose a cursor or mark an archive complete.

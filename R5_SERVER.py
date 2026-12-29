@@ -346,7 +346,7 @@ def server(app):
    files={'/':('R5.html','text/html; charset=utf-8'),'/style.css':('R5.css','text/css'),'/app.js':('R5.js','application/javascript')}
    if self.path not in files:return self.send(b'{}',status=404)
    name,typ=files[self.path];b=(ROOT/name).read_bytes()
-   if self.path=='/' and getattr(app,'offline',False):b=b.replace(b'<title>',b'<title>R15 OFFLINE | ').replace(b'R61 MAX ACCELERATION',b'R15 OFFLINE').replace(b'id="start"',b'id="start" disabled')
+   if self.path=='/' and getattr(app,'offline',False):b=b.replace(b'<title>',b'<title>R15 OFFLINE | ').replace(b'R62 MAX ACCELERATION',b'R15 OFFLINE').replace(b'id="start"',b'id="start" disabled')
    self.send(b.replace(b'__TOKEN__',app.token.encode()) if self.path=='/' else b,typ)
   def do_POST(self):
    if not self.valid() or self.headers.get('Origin')!=f'http://127.0.0.1:{self.server.server_port}' or self.headers.get('X-Token')!=app.token or self.path!='/api':return self.send(b'{}',status=403)
@@ -358,7 +358,7 @@ def server(app):
      report=app.call({'op':'r12_replay'})
      return self.send(json.dumps({'ok':True,'result':report}).encode())
     if op in ('observe','start','api_test','api_save','api_remove','close34','cancel34','writeoff39','wallet38_budget') and getattr(app,'offline',False):raise ValueError('R15 offline – sieć i klucze wyłączone')
-    if op in ('diagnostic41','diagnostic42','diagnostic43','diagnostic44','diagnostic45','diagnostic46','diagnostic47','diagnostic48','diagnostic49','diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):
+    if op in ('diagnostic41','diagnostic42','diagnostic43','diagnostic44','diagnostic45','diagnostic46','diagnostic47','diagnostic48','diagnostic49','diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):
      if not app.stopped():raise ValueError('Najpierw STOP')
      from R43_DIAGNOSTIC import report
      from R13_DATA import usage
@@ -366,43 +366,43 @@ def server(app):
      path=app.home/'budget.sqlite3'
      data=report(app.call({'op':'state'}),app.keys.status(),usage(path),transport(path),pauses(path),app.enricher.wallet37.status(),app.enricher.smart36.last.copy(),app.market_cycles,app.new_mints,len(app.seen_mints))
      if op=='diagnostic44':data['version']='R44'
-     if op in ('diagnostic45','diagnostic46','diagnostic47','diagnostic48','diagnostic49','diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):
-      data['version']={'diagnostic45':'R45','diagnostic46':'R46','diagnostic47':'R47','diagnostic48':'R48','diagnostic49':'R49','diagnostic50':'R50','diagnostic51':'R51','diagnostic52':'R52','diagnostic53':'R53','diagnostic54':'R54','diagnostic55':'R55','diagnostic56':'R56','diagnostic57':'R57','diagnostic58':'R58','diagnostic59':'R59','diagnostic60':'R60','diagnostic61':'R61'}[op];data['scanner_runtime']=app.scan45.copy();data['first_stage_counts']=app.call({'op':'state'}).get('scanner45_counts',{})
-     if op in ('diagnostic46','diagnostic47','diagnostic48','diagnostic49','diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):
+     if op in ('diagnostic45','diagnostic46','diagnostic47','diagnostic48','diagnostic49','diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):
+      data['version']={'diagnostic45':'R45','diagnostic46':'R46','diagnostic47':'R47','diagnostic48':'R48','diagnostic49':'R49','diagnostic50':'R50','diagnostic51':'R51','diagnostic52':'R52','diagnostic53':'R53','diagnostic54':'R54','diagnostic55':'R55','diagnostic56':'R56','diagnostic57':'R57','diagnostic58':'R58','diagnostic59':'R59','diagnostic60':'R60','diagnostic61':'R61','diagnostic62':'R62'}[op];data['scanner_runtime']=app.scan45.copy();data['first_stage_counts']=app.call({'op':'state'}).get('scanner45_counts',{})
+     if op in ('diagnostic46','diagnostic47','diagnostic48','diagnostic49','diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):
       wallet=app.enricher.wallet37.status();state=app.call({'op':'state'})
       data['budget_confirmed']=wallet['budget_confirmed'];data['budget_month_utc']=wallet['budget_month_utc'];data['paper46_capital']=state['paper46_capital'];data['strategy_blockers46']=[{k:v for k,v in row.items() if k not in ('name','capacity')} for row in state['blockers46']]
-     if op in ('diagnostic47','diagnostic48','diagnostic49','diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):
+     if op in ('diagnostic47','diagnostic48','diagnostic49','diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):
       data['archive_status']['INVALID_ARCHIVE']=wallet['wallets'].get('INVALID_ARCHIVE',0)
       import math
       prices={(r.get('mint'),r.get('pair')):r.get('price') for r in state.get('scanner_rows',[])}
       for r in data['last_scanner_rows']:
        v=prices.get((r['mint'],r['pair']))
        r['price_usd']=v if type(v) in (int,float) and math.isfinite(v) and v>0 else None
-     if op in ('diagnostic48','diagnostic49','diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):
+     if op in ('diagnostic48','diagnostic49','diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):
       from R48_RPC_BUDGET import capacity,RPC
       data['rpc_capacity48']={k:capacity(path,k) for k in RPC}
-     if op in ('diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):
+     if op in ('diagnostic50','diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):
       data['acquisition50']=app.enricher.status50.copy();data['smart_money_qualification50']=wallet['qualification50']
-      if op in ('diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):data['acquisition51']=app.status51.copy()
-      if op in ('diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):data['acquisition52']=copy.deepcopy(app.status52)
-      if op in ('diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):data['acquisition53']=copy.deepcopy(app.status52)
-      if op in ('diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):data['acquisition54']=copy.deepcopy(app.status52);data['research54']=app.enricher.research29.status54()
-      if op in ('diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):data['acquisition55']=copy.deepcopy(app.status52);data['research55']=app.enricher.research29.status55();data['route55']=app.enricher.route55.copy()
-      if op in ('diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):data['acquisition56']=copy.deepcopy(app.status52);data['research56']=app.enricher.research29.status56();data['route56']=app.enricher.route55.copy()
-     if op in ('diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61'):
+      if op in ('diagnostic51','diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):data['acquisition51']=app.status51.copy()
+      if op in ('diagnostic52','diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):data['acquisition52']=copy.deepcopy(app.status52)
+      if op in ('diagnostic53','diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):data['acquisition53']=copy.deepcopy(app.status52)
+      if op in ('diagnostic54','diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):data['acquisition54']=copy.deepcopy(app.status52);data['research54']=app.enricher.research29.status54()
+      if op in ('diagnostic55','diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):data['acquisition55']=copy.deepcopy(app.status52);data['research55']=app.enricher.research29.status55();data['route55']=app.enricher.route55.copy()
+      if op in ('diagnostic56','diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):data['acquisition56']=copy.deepcopy(app.status52);data['research56']=app.enricher.research29.status56();data['route56']=app.enricher.route55.copy()
+     if op in ('diagnostic57','diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):
       from R57_EVIDENCE import runtime_status
       data['r57_runtime']=runtime_status();data['r57_history_queue_ttl_sec']=3600
       data['r57_gross_wallet_sample']=(wallet.get('last_sample') or {}).get('gross_closed_sample57')
-      if op in ('diagnostic58','diagnostic59','diagnostic60','diagnostic61'):data['r58_replay']=app.enricher.route55.copy();data['r58_rpc_slots']=app.enricher.research29.slots58.copy()
-     if op in ('diagnostic59','diagnostic60','diagnostic61'):
+      if op in ('diagnostic58','diagnostic59','diagnostic60','diagnostic61','diagnostic62'):data['r58_replay']=app.enricher.route55.copy();data['r58_rpc_slots']=app.enricher.research29.slots58.copy()
+     if op in ('diagnostic59','diagnostic60','diagnostic61','diagnostic62'):
       data['r59_dex_discovered']=__import__('R59_MAX').dex_inventory(app.market)
       data['r59_slot_samples']={k:len(v) for k,v in app.enricher.research29.slot_samples58.items()}
       data['r59_gross_deployed']=(wallet.get('last_sample') or {}).get('gross_deployed59')
-     if op in ('diagnostic60','diagnostic61'):
+     if op in ('diagnostic60','diagnostic61','diagnostic62'):
       from R60_MAX import blocker_summary
       data['r60_reserve_calibration']={'samples':len(app.enricher.slot_history.samples),'turns':app.enricher.slot_history.turns,'explore':app.enricher.slot_history.explore()}
       data['r60_blockers']=blocker_summary(data)
-      if op=='diagnostic61':
+      if op in ('diagnostic61','diagnostic62'):
        from R61_ACQUISITION_MAX import scores,gate_breakdown
        data['r61_rpc_method_outcomes']=[dict(provider=p,method=m,attempts=v[0],ok=v[1]) for (p,m),v in sorted(scores(app.home,time.time()).items())]
        data['r61_census_observation']=dict(app.enricher.research29.census61)
